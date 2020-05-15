@@ -16,7 +16,30 @@ To install the plugin:
 8. When You go back to your devices you will now see a `Pool Controller` device in the interface.  If you do not hard refresh your browser by choosing Ctrl + F5.
 
 # Configuring the Plugin
+Before You Begin, enable the Vera interface on the nodejs-PoolController server:
+1. Open the config.json file in the root directory of the installed nodejs-poolController server.
+2. Scroll down to the `interfaces` section and put the local IP address in the options section of the interface and set the enabled property to true.
+```
+      "vera": {
+        "name": "Vera",
+        "enabled": true,
+        "fileName": "vera.json",
+        "vars": {
+          "deviceId": 237
+        },
+        "options": {
+          "host": "XXX.XXX.XXX.XXX",
+          "port": 3480
+        }
+      }
+```
+
 To configure the plugin:
 1. Click the right arrow on the `Pool Controller` device.
 2. On the top of the screen click the `Configure` menu to reveal the `Equipment Panel Configuration` options
-3. 
+3. Enter the IP address for the nodejs-poolController server in the `poolController IP Address` field.  If you have added a username and password to the server then you must enter the username and password in the provided fields.
+![connectionSetup](https://user-images.githubusercontent.com/47839015/82092581-67e8b000-96ae-11ea-8b3c-10675be36165.png)
+4. When you have completed your setup click the `Save Changes` button and Vera will begin reloading the Luup engine.
+5. Once Vera has reloaded the plugin will load all the Circuits, Features, Bodies, Pumps, Chlorinators, and Groups will appear in the Vera device list.
+
+# Troubleshooting
